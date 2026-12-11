@@ -10,7 +10,7 @@ import { Alert, AlertDescription, AlertTitle } from '@nanisoft/prism-ui/componen
 import { DSGrid } from '@nanisoft/prism-ui/components/ds-grid';
 import { DSStack } from '@nanisoft/prism-ui/components/ds-stack';
 import { Heading, Text } from '@nanisoft/prism-ui/components/typography';
-import { DocsShell } from '@nanisoft/prism-ui/pages';
+import { DocsShell } from '@nanisoft/prism-ui/pages/docs-shell';
 import Link from 'next/link';
 
 import { toIndexSections, toPrismTree } from '@/lib/to-prism-tree';
@@ -61,7 +61,8 @@ export function DocsIndex({ tree, labels }: { tree: Root; labels: DocsIndexLabel
                 <Card key={page.url}>
                   <CardHeader>
                     <CardTitle as="h3">
-                      <Link href={page.url}>{page.title}</Link>
+                      {/* This index renders every document as a card, so none of them is the likely next click. */}
+                      <Link href={page.url} prefetch={false}>{page.title}</Link>
                     </CardTitle>
                   </CardHeader>
                   <CardContent>

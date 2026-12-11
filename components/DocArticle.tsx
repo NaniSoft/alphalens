@@ -3,7 +3,7 @@
 // at the app layer, mapped through `lib/to-prism-tree` before they reach prism-ui.
 
 import { isValidElement, type ComponentType, type ReactElement, type ReactNode } from 'react';
-import { DocsShell, type DocsNavEntry } from '@nanisoft/prism-ui/pages';
+import { DocsShell, type DocsNavEntry } from '@nanisoft/prism-ui/pages/docs-shell';
 import type { Root } from 'fumadocs-core/page-tree';
 
 import { getMdxComponents } from '@/lib/mdx-components';

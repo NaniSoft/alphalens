@@ -13,16 +13,11 @@ import { StatusLedger01 } from '@nanisoft/prism-ui/blocks/status-ledger-01';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@nanisoft/prism-ui/components/card';
 import { AlphaLensMark, AtlasMark, NexusMark, PrismMark } from '@nanisoft/prism-ui/components/product-marks';
 import { DSGrid } from '@nanisoft/prism-ui/components/ds-grid';
-import { DSStack } from '@nanisoft/prism-ui/components/ds-stack';
 import { PulseGraph } from '@nanisoft/prism-ui/components/pulse-graph';
-import { Reveal } from '@nanisoft/prism-ui/components/reveal';
-import { Separator } from '@nanisoft/prism-ui/components/separator';
 import { Status } from '@nanisoft/prism-ui/components/status';
 import { Text } from '@nanisoft/prism-ui/components/typography';
 
-import { AnalystLoop } from '@/components/AnalystLoop';
 import { CaptureCalendar } from '@/components/CaptureCalendar';
-import { MarketSurface } from '@/components/MarketSurface';
 import {
   BUILT_ON_NEXUS,
   CAPTURE_CARDS,
@@ -92,8 +87,8 @@ import { GROUND_PACK, PRODUCTS } from '@/lib/site';
  * user units, so at 390px its stage names rendered at seven pixels, and the narrow
  * screen dropped the whole panel by a site rule; the replacement panel is measured
  * in the design system's own type scale, and the measured render at 390px reads its
- * stage names at 13px and its field rows at 14px, so the withdrawal the old drawing
- * needed is retired with the drawing it was filed against.
+ * stage names at 13px, so the withdrawal the old drawing needed is retired with the
+ * drawing it was filed against.
  *
  * It is a server component, and it is a plain function: no hook, no context, no mode,
  * nothing read at runtime and no `'use client'` line anywhere in this repository's own
@@ -202,13 +197,17 @@ const DATA_PATH_STEPS = [
 export function Landing(): ReactElement {
   return (
     <>
-      {/* The page's one continuous ground, as the catalogue's Block for it: the
-          fixed atmosphere layer, the aurora wash at the landing's full presence,
-          the particle field and the bar's scroll transparency are one composition
-          the design system owns, so the whole page reads as one surface and the
-          assembly cannot drift here. The content column above it holds the
-          stacking contract through the `site-main` slot on `SiteChrome`'s main. */}
-      <Ground01 />
+      {/* The page's one continuous ground, as the catalogue's Block for it. The
+          particle field is off: measured on the production export it loaded the
+          tsParticles engine (about 185 KB raw across its chunks) to paint faint
+          dots and lines, and landing JS ran about 213 KB above every other route
+          for it. The wash is subsided too, because at full presence it rendered
+          as large washed gold ovals with discernible edges in light mode. The
+          fixed atmosphere layer and the bar's scroll transparency stay one
+          composition the design system owns. The content column above it holds
+          the stacking contract through the `site-main` slot on `SiteChrome`'s
+          main. */}
+      <Ground01 particles={false} intensity="subtle" />
       {/* Hero: the thesis as the page's h1, then the panel carrying the one figure on
           the page.
 
@@ -251,16 +250,12 @@ export function Landing(): ReactElement {
             caption={HERO_FIGURE.aria}
             actions={<AlphaLensMark className="block size-5" />}
           >
-            <DSStack gap="md">
-              <MarketSurface />
-              <Separator />
-              <PulseGraph
-                nodes={HERO_FIGURE.nodes}
-                relations={HERO_FIGURE.relations}
-                label={HERO_FIGURE.aria}
-                className="w-full min-w-0"
-              />
-            </DSStack>
+            <PulseGraph
+              nodes={HERO_FIGURE.nodes}
+              relations={HERO_FIGURE.relations}
+              label={HERO_FIGURE.aria}
+              className="w-full min-w-0"
+            />
           </InstrumentPanel01>
         }
       />
@@ -301,16 +296,11 @@ export function Landing(): ReactElement {
           arrives alone among left ones, and the design system answered the old
           request for an alignable grid heading by making the landing roster centre
           as a tier instead. */}
-      {/* The bands a reader scrolls to arrive on the design system's own
-          reveal; the hero, the status line, the figures, the strip and the
-          closing ask stay still. */}
-      <Reveal>
       <NoteGrid01
         title={sectionTitle(0)}
         description={CAPTURE_DESCRIPTION}
         notes={CAPTURE_CARDS.map((card) => ({ title: card.title, body: card.body }))}
       />
-      </Reveal>
 
       {/* 02, the live data path. Four stages, which is exactly what the catalogue's
           process rail admits: `steps` is a tuple of two, three or four and a fifth is a
@@ -320,14 +310,12 @@ export function Landing(): ReactElement {
           of six notes that used to follow it: the operations are documented in full under
           data platform, and a summary of a document next to the document is one more thing
           to keep in step. */}
-      <Reveal delay={1}>
       <ProcessRail01
         title={sectionTitle(1)}
         description={PATH_DESCRIPTION}
         steps={DATA_PATH_STEPS}
         finalLabel="verified"
       />
-      </Reveal>
 
       {/*
         The data path as a calendar. The dates are the site's own published
@@ -351,7 +339,6 @@ export function Landing(): ReactElement {
           six-column rail, which is the design system refusing the wrong shape rather than
           a gap this site is working around quietly. So it is a ledger, whose row shape
           carries a name, a state and a detail line, and the words are unchanged. */}
-      <Reveal>
       <StatusLedger01
         title={sectionTitle(3)}
         description={PIPELINE_DESCRIPTION}
@@ -364,19 +351,6 @@ export function Landing(): ReactElement {
         }))}
         caption={PIPELINE_NOTE}
       />
-      </Reveal>
-
-      {/*
-        The pipeline as a loop. The ledger above states the rows; this shows the
-        route between them, including the reflector's memory edge, which is the
-        part of the design that makes a second run different from the first. It
-        has no heading of its own because it is evidence for the section above.
-      */}
-      <Reveal delay={1}>
-      <Section>
-        <AnalystLoop />
-      </Section>
-      </Reveal>
 
       {/* 05, where it goes. Three rows and the same `direction` tier the ledger drew
           for 04, which is a repeated shape on purpose: both sections are inventories of
@@ -384,7 +358,6 @@ export function Landing(): ReactElement {
           The blocker travels in the row's bullet, which is the only part of a research
           direction a reader can act on, and the tier stays in the section title rather
           than beside each row. */}
-      <Reveal delay={2}>
       <StatusLedger01
         title={sectionTitle(4)}
         description={DIRECTIONS_DESCRIPTION}
@@ -396,12 +369,10 @@ export function Landing(): ReactElement {
         }))}
         caption={DIRECTIONS_MORE}
       />
-      </Reveal>
 
       {/* 06, the platform story. One of the two regions that carry a pack: each row's
           mark is its own product's boundary, and a mark is a fully rounded disc, so the
           boundary moves nothing about its shape. */}
-      <Reveal delay={1}>
       <ProductGrid01
         title={sectionTitle(5)}
         description={BUILT_ON_NEXUS.lede}
@@ -415,7 +386,6 @@ export function Landing(): ReactElement {
         }))}
         caption={BUILT_ON_NEXUS.body}
       />
-      </Reveal>
 
       <Cta01
         headingLevel="h2"

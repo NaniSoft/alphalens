@@ -259,7 +259,7 @@ export const FEED_SOURCES: ReadonlyArray<{
 ];
 
 export const FEED_NOTE =
-  'Solid tiles are running. Dashed tiles are approved and costed, with their collectors still to come. Nothing here is implied to be collecting before it collects.';
+  'Tiles marked live are running. Tiles marked approved are costed, with their collectors still to come. Nothing here is implied to be collecting before it collects.';
 
 export const FEED_DESCRIPTION =
   'One view, data_feed_view, merging Fyers with the sources Fyers structurally cannot provide, pinned to one canonical timestamp, one symbol form and a column list held by test.';

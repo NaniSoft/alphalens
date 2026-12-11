@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation';
 import type { ReactElement } from 'react';
 import { ContentGrid01 } from '@nanisoft/prism-ui/blocks/content-grid-01';
 import { EmptyState01 } from '@nanisoft/prism-ui/blocks/empty-state-01';
-import { BlogPostPage } from '@nanisoft/prism-ui/pages';
+import { BlogPostPage } from '@nanisoft/prism-ui/pages/blog-post-page';
 
 import { getMdxComponents } from '@/lib/mdx-components';
 import { JsonLd } from '@/components/json-ld';

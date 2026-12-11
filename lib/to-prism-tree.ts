@@ -9,7 +9,7 @@
  * where it lives belongs in one file, and two files that each walk the tree are two
  * places where the walk can quietly disagree with itself.
  */
-import type { DocsNavEntry } from '@nanisoft/prism-ui/pages';
+import type { DocsNavEntry } from '@nanisoft/prism-ui/pages/docs-shell';
 import type { Folder, Item, Node, Root } from 'fumadocs-core/page-tree';
 import type { ReactNode } from 'react';
 
